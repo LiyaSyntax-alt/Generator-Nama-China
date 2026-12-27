@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generator Nama China</title>
+<style>
+body { font-family: sans-serif; background: #fff7e6; text-align: center; padding: 30px; }
+.card { background: white; max-width: 400px; margin: 20px auto; padding: 25px; border-radius: 20px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+h1 { color: #c0392b; }
+.nama { font-size: 48px; margin: 15px 0 5px; }
+.pinyin { color: #888; font-size: 18px; }
+.arti { font-size: 18px; margin: 10px 0 20px; }
+button { background: #c0392b; color: white; border: none; padding: 14px 25px; font-size: 18px; border-radius: 12px; cursor: pointer; }
+button:active { transform: scale(0.97); }
+select { padding: 10px; font-size: 16px; border-radius: 10px; margin-bottom: 15px; }
+</style>
+</head>
+<body>
+
+<h1>🇨🇳 Generator Nama China</h1>
+<p>Klik tombol buat dapet nama baru!</p>
+
+<div class="card">
+  <select id="gender">
+    <option value="all">Cewek / Cowok</option>
+    <option value="cewek">Cewek</option>
+    <option value="cowok">Cowok</option>
+  </select>
+  <div class="nama" id="nama">李美玲</div>
+  <div class="pinyin" id="pinyin">Lǐ Měilíng</div>
+  <div class="arti" id="arti">Artinya: Cantik dan anggun</div>
+  <button onclick="generate()">Generate ✨</button>
+</div>
+
+<p>Dibuat oleh Liya Syntax</p>
+
+<script>
+const data = [
+  { hanzi: "李美玲", pinyin: "Lǐ Měilíng", arti: "Cantik dan anggun", gender: "cewek" },
+  { hanzi: "王小雪", pinyin: "Wáng Xiǎoxuě", arti: "Salju kecil yang murni", gender: "cewek" },
+  { hanzi: "张子涵", pinyin: "Zhāng Zǐhán", arti: "Berbakat dan berwawasan", gender: "cewek" },
+  { hanzi: "刘欣怡", pinyin: "Liú Xīnyí", arti: "Gembira dan menyenangkan", gender: "cewek" },
+  { hanzi: "陈思雨", pinyin: "Chén Sīyǔ", arti: "Hujan yang penuh pikiran", gender: "cewek" },
+  { hanzi: "林俊杰", pinyin: "Lín Jùnjié", arti: "Tampan dan luar biasa", gender: "cowok" },
+  { hanzi: "王浩然", pinyin: "Wáng Hàorán", arti: "Luas dan berani", gender: "cowok" },
+  { hanzi: "张伟杰", pinyin: "Zhāng Wěijié", arti: "Hebat dan pemberani", gender: "cowok" },
+  { hanzi: "李天宇", pinyin: "Lǐ Tiānyǔ", arti: "Langit yang luas", gender: "cowok" },
+  { hanzi: "陈子轩", pinyin: "Chén Zǐxuān", arti: "Anggun dan berwibawa", gender: "cowok" },
+  { hanzi: "林雅婷", pinyin: "Lín Yǎtíng", arti: "Anggun dan cantik", gender: "cewek" },
+  { hanzi: "赵子墨", pinyin: "Zhào Zǐmò", arti: "Cerdas dan berbudaya", gender: "cowok" },
+];
+
+function generate(){
+  const g = document.getElementById("gender").value;
+  let list = data;
+  if(g !== "all") list = data.filter(d => d.gender === g);
+  const random = list[Math.floor(Math.random() * list.length)];
+  document.getElementById("nama").innerText = random.hanzi;
+  document.getElementById("pinyin").innerText = random.pinyin;
+  document.getElementById("arti").innerText = "Artinya: " + random.arti;
+}
+</script>
+</body>
+</html>
